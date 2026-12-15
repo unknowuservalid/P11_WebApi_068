@@ -1,0 +1,146 @@
+@HelpdeskApi_HostAddress = http://localhost:5046
+
+### 1. Ambil semua ticket (200 OK)
+GET {{HelpdeskApi_HostAddress}}/api/tickets
+
+### 2. Tambah ticket baru - data valid (201 Created -> HD-002)
+POST {{HelpdeskApi_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "name": "Siti Aminah",
+  "email": "siti@kampus.ac.id",
+  "category": "Software",
+  "priority": "Medium",
+  "title": "Visual Studio tidak bisa dibuka",
+  "description": "Muncul pesan error saat membuka Visual Studio di PC 12.",
+  "incidentDate": "2026-11-29"
+}
+
+### 3. Tambah ticket ketiga untuk uji summary (201 Created -> HD-003)
+POST {{HelpdeskApi_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "name": "Salsabilla Febyanti",
+  "email": "salsabillafebyanti313@gmail.com",
+  "category": "Hardware",
+  "priority": "High",
+  "title": "Proyektor ruang kelas tidak menyala",
+  "description": "Proyektor di ruang kelas tidak menampilkan gambar saat dihubungkan HDMI.",
+  "incidentDate": "2026-12-03"
+}
+
+### 4. Uji validasi POST gagal (400 Bad Request)
+POST {{HelpdeskApi_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "name": "Si",
+  "email": "bukan-email",
+  "category": "",
+  "priority": "Urgent",
+  "title": "Error",
+  "description": "Pendek"
+}
+
+### 5. Ubah status ticket id 1 ke In Progress (200 OK)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": "In Progress"
+}
+
+### 6. Ubah status ticket id 3 ke Resolved (200 OK)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/3/status
+Content-Type: application/json
+
+{
+  "status": "Resolved"
+}
+
+### 7. Uji status tidak valid (400 Bad Request)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": "Selesai"
+}
+
+### 8. [TUGAS a] Update tiket lengkap id 2 (200 OK)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/2
+Content-Type: application/json
+
+{
+  "name": "Siti Aminah",
+  "email": "siti@kampus.ac.id",
+  "category": "Software",
+  "priority": "High",
+  "title": "Visual Studio dan SQL error saat dibuka",
+  "description": "Muncul pesan error lisensi dan koneksi saat membuka Visual Studio di PC 12.",
+  "incidentDate": "2026-12-01"
+}
+
+### 9. [TUGAS a] Update tiket ID tidak ditemukan (404 Not Found)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/99
+Content-Type: application/json
+
+{
+  "name": "Siti Aminah",
+  "email": "siti@kampus.ac.id",
+  "category": "Software",
+  "priority": "High",
+  "title": "Visual Studio dan SQL error saat dibuka",
+  "description": "Muncul pesan error lisensi dan koneksi saat membuka Visual Studio di PC 12.",
+  "incidentDate": "2026-12-01"
+}
+
+### 10. [TUGAS b] Ringkasan jumlah tiket (200 OK -> total: 3, open: 1, inProgress: 1, resolved: 1)
+GET {{HelpdeskApi_HostAddress}}/api/tickets/summary
+
+### 11. [TUGAS c] Filter kombinasi status + priority (200 OK)
+GET {{HelpdeskApi_HostAddress}}/api/tickets?status=Open&priority=High
+
+### 12. [TUGAS c] Filter kombinasi status + priority + category (200 OK)
+GET {{HelpdeskApi_HostAddress}}/api/tickets?status=Open&priority=High&category=Software
+
+### 13. [TUGAS d] Assign teknisi ke tiket id 1 (200 OK)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/1/assign
+Content-Type: application/json
+
+{
+  "assignedTo": "Andi Wijaya"
+}
+
+### 14. [TUGAS d] Assign teknisi ke tiket tidak ditemukan (404 Not Found)
+PUT {{HelpdeskApi_HostAddress}}/api/tickets/99/assign
+Content-Type: application/json
+
+{
+  "assignedTo": "Andi Wijaya"
+}
+
+### 15. [TUGAS e] Tambah kategori baru (201 Created)
+POST {{HelpdeskApi_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Printer"
+}
+
+### 16. [TUGAS e] Tambah kategori duplikat (409 Conflict)
+POST {{HelpdeskApi_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Network"
+}
+
+### 17. [TUGAS e] Tambah kategori kosong (400 Bad Request)
+POST {{HelpdeskApi_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": ""
+}
